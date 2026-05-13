@@ -29,8 +29,13 @@ namespace Лаб1.models
                 {
                     return false;
                 }
-                return DateTime.Now >= VacationStart.Value && DateTime.Now <=
-                VacationEnd.Value;
+
+                var now = DateTime.Now;
+                var start = VacationStart.Value.Date;
+
+                var end = VacationEnd.Value.Date.AddDays(1).AddTicks(-1);
+
+                return now >= start && now <= end;
             }
         }
     }

@@ -16,19 +16,21 @@ namespace Лаб1.forms
         private Button removeEmployeeButton;
         private Button updateVacationButton;
         private ListBox employeesListBox;
+        private Label hireDateLabel;
+        private Label vacationStartLabel;
+        private Label vacationEndLabel;
 
         public EmployeeForm()
         {
             this.Text = "Управление сотрудниками";
-            this.Width = 600;
-            this.Height = 500;
+            this.Width = 540;
+            this.Height = 480;
 
             nameTextBox = new TextBox
             {
                 Location = new System.Drawing.Point(10, 10),
-                Width = 150
+                Width = 130
             };
-           
             nameTextBox.Text = "Имя";
             nameTextBox.ForeColor = System.Drawing.Color.Gray;
             nameTextBox.Enter += (s, ev) =>
@@ -50,8 +52,8 @@ namespace Лаб1.forms
 
             positionTextBox = new TextBox
             {
-                Location = new System.Drawing.Point(170, 10),
-                Width = 150
+                Location = new System.Drawing.Point(150, 10),
+                Width = 130
             };
             positionTextBox.Text = "Должность";
             positionTextBox.ForeColor = System.Drawing.Color.Gray;
@@ -72,24 +74,51 @@ namespace Лаб1.forms
                 }
             };
 
+            hireDateLabel = new Label
+            {
+                Text = "Дата приема:",
+                Location = new System.Drawing.Point(290, 12),
+                Width = 75,
+                TextAlign = System.Drawing.ContentAlignment.MiddleRight
+            };
+
             hireDatePicker = new DateTimePicker
             {
-                Location = new System.Drawing.Point(330, 10)
+                Location = new System.Drawing.Point(370, 8),
+                Width = 145
+            };
+
+            vacationStartLabel = new Label
+            {
+                Text = "Начало отпуска:",
+                Location = new System.Drawing.Point(10, 45),
+                Width = 90,
+                TextAlign = System.Drawing.ContentAlignment.MiddleRight
             };
 
             vacationStartPicker = new DateTimePicker
             {
-                Location = new System.Drawing.Point(10, 40)
+                Location = new System.Drawing.Point(105, 42),
+                Width = 180
+            };
+
+            vacationEndLabel = new Label
+            {
+                Text = "Конец отпуска:",
+                Location = new System.Drawing.Point(295, 45),
+                Width = 85,
+                TextAlign = System.Drawing.ContentAlignment.MiddleRight
             };
 
             vacationEndPicker = new DateTimePicker
             {
-                Location = new System.Drawing.Point(170, 40)
+                Location = new System.Drawing.Point(385, 42),
+                Width = 130
             };
 
             addEmployeeButton = new Button
             {
-                Location = new System.Drawing.Point(10, 70),
+                Location = new System.Drawing.Point(10, 75),
                 Text = "Добавить",
                 Width = 100
             };
@@ -97,7 +126,7 @@ namespace Лаб1.forms
 
             removeEmployeeButton = new Button
             {
-                Location = new System.Drawing.Point(120, 70),
+                Location = new System.Drawing.Point(120, 75),
                 Text = "Удалить",
                 Width = 100
             };
@@ -105,23 +134,26 @@ namespace Лаб1.forms
 
             updateVacationButton = new Button
             {
-                Location = new System.Drawing.Point(220, 70),
+                Location = new System.Drawing.Point(230, 75),
                 Text = "Обновить отпуск",
-                Width = 120
+                Width = 110
             };
             updateVacationButton.Click += UpdateVacationButton_Click;
 
             employeesListBox = new ListBox
             {
-                Location = new System.Drawing.Point(10, 100),
-                Width = 560,
-                Height = 250
+                Location = new System.Drawing.Point(10, 110),
+                Width = 505,
+                Height = 320
             };
 
             this.Controls.Add(nameTextBox);
             this.Controls.Add(positionTextBox);
+            this.Controls.Add(hireDateLabel);
             this.Controls.Add(hireDatePicker);
+            this.Controls.Add(vacationStartLabel);
             this.Controls.Add(vacationStartPicker);
+            this.Controls.Add(vacationEndLabel);
             this.Controls.Add(vacationEndPicker);
             this.Controls.Add(addEmployeeButton);
             this.Controls.Add(removeEmployeeButton);
@@ -138,7 +170,7 @@ namespace Лаб1.forms
             foreach (var employee in employeeManager.Employees)
             {
                 string vacationStatus = employee.IsOnVacation ? "В отпуске" : "На работе";
-                employeesListBox.Items.Add($"{employee.Name} - {employee.Position}({vacationStatus})");
+                employeesListBox.Items.Add($"{employee.Name} - {employee.Position} ({vacationStatus})");
             }
         }
 
@@ -185,7 +217,9 @@ namespace Лаб1.forms
             if (parts.Length >= 2)
             {
                 string name = parts[0].Trim();
-                string position = parts[1].Trim();
+                string positionWithStatus = parts[1].Trim();
+                string position = positionWithStatus.Split(' ')[0];
+
                 var employeeToRemove = employeeManager.Employees.Find(emp => emp.Name == name && emp.Position == position);
                 if (employeeToRemove != null)
                 {
@@ -215,7 +249,9 @@ namespace Лаб1.forms
             if (parts.Length >= 2)
             {
                 string name = parts[0].Trim();
-                string position = parts[1].Trim();
+                string positionWithStatus = parts[1].Trim();
+                string position = positionWithStatus.Split(' ')[0];
+
                 var employeeToUpdate = employeeManager.Employees.Find(emp => emp.Name == name && emp.Position == position);
                 if (employeeToUpdate != null)
                 {
